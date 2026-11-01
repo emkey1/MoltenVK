@@ -76,6 +76,19 @@ public:
 	const ValueType& operator[](const KeyType idx) const { return getValue(idx); }
 	ValueType& operator[](const KeyType idx) { return getValue(idx); }
 
+	// Returns a pointer to the value at the index, or nullptr if the index has not
+	// been initialized. Unlike operator[], this never adds an element.
+	ValueType* find(const KeyType idx) {
+		IndexType valIdx = kMVKInflectionMapValueMissing;
+		if (idx < LinearCount) {
+			valIdx = _linearIndexes[idx].value;
+		} else {
+			auto it = _inflectionIndexes.find(idx);
+			if (it != _inflectionIndexes.end()) { valIdx = it->second.value; }
+		}
+		return valIdx == kMVKInflectionMapValueMissing ? nullptr : &_values[valIdx];
+	}
+
 	iterator begin() { return iterator(*this, 0); }
 	iterator end()   { return iterator(*this, _values.size()); }
 

@@ -673,8 +673,12 @@ MTLTextureUsage MVKPixelFormats::getMTLTextureUsage(VkImageUsageFlags vkImageUsa
 }
 
 // Return a reference to the Vulkan format descriptor corresponding to the VkFormat.
+// The format can be anything an application passed, in or out of the table. Adding an
+// entry for one that isn't there would reallocate the descriptors under any other thread
+// using them, and the entry's NULL name crashes the error messages built from it.
 MVKVkFormatDesc& MVKPixelFormats::getVkFormatDesc(VkFormat vkFormat) {
-	return _vkFormatDescriptions[vkFormat];
+	MVKVkFormatDesc* vkDesc = _vkFormatDescriptions.find(vkFormat);
+	return vkDesc ? *vkDesc : _unknownVkFormatDesc;
 }
 
 // Return a reference to the Vulkan format descriptor corresponding to the MTLPixelFormat.

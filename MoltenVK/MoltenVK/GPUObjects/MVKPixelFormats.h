@@ -428,6 +428,7 @@ protected:
 
 	MVKPhysicalDevice* _physicalDevice;
 	MVKInflectionMap<VkFormat, MVKVkFormatDesc, VK_FORMAT_ASTC_12x12_SRGB_BLOCK + 1> _vkFormatDescriptions;
+	MVKVkFormatDesc _unknownVkFormatDesc = { .name = "(unknown)" };
 	MVKInflectionMap<uint16_t, MVKMTLFormatDesc, MTLPixelFormatX32_Stencil8 + 2> _mtlPixelFormatDescriptions;  // The actual last enum value is not available on iOS
 	MVKSmallVector<MVKMTLFormatDesc> _mtlVertexFormatDescriptions;
 };
