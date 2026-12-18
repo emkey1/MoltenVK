@@ -549,7 +549,9 @@ void MVKCmdSetLineWidth::encode(MVKCommandEncoder* cmdEncoder) {
 #pragma mark MVKCmdSetPrimitiveTopology
 
 void MVKCmdSetPrimitiveTopology::encode(MVKCommandEncoder* cmdEncoder) {
-	cmdEncoder->getState().updateDynamicState(MVKRenderStateFlag::PrimitiveTopology)._renderState.primitiveType = mvkMTLPrimitiveTypeFromVkPrimitiveTopology(_value);
+	auto& vkState = cmdEncoder->getState().updateDynamicState(MVKRenderStateFlag::PrimitiveTopology);
+	vkState._renderState.primitiveType = mvkMTLPrimitiveTypeFromVkPrimitiveTopology(_value);
+	vkState._dynamicVkPrimitiveTopology = _value;
 }
 
 

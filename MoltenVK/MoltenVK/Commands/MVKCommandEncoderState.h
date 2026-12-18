@@ -180,6 +180,12 @@ struct MVKVulkanCommonEncoderState {
 struct MVKVulkanGraphicsCommandEncoderState: public MVKVulkanCommonEncoderState {
 	MVKGraphicsPipeline* _pipeline = nullptr;
 	MVKRenderStateData _renderState;
+	/**
+	 * iSH-AOK: the topology vkCmdSetPrimitiveTopology last set. _renderState keeps it only as a
+	 * Metal primitive type, and a triangle fan and a triangle list are both MTLPrimitiveTypeTriangle
+	 * there, so whether to convert a draw from a fan has to be decided from this.
+	 */
+	VkPrimitiveTopology _dynamicVkPrimitiveTopology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
 	MVKVertexMTLBufferBinding _vertexBuffers[kMVKMaxBufferCount];
 	MVKIndexMTLBufferBinding _indexBuffer;
 	VkViewport _viewports[kMVKMaxViewportScissorCount];
@@ -191,6 +197,11 @@ struct MVKVulkanGraphicsCommandEncoderState: public MVKVulkanCommonEncoderState 
 	const MVKRenderStateData& pickRenderState(MVKRenderStateFlag state) const {
 		bool dynamic = _pipeline->getDynamicStateFlags().has(state);
 		return *(dynamic ? &_renderState : &_pipeline->getStaticStateData());
+	}
+	/** The topology a draw uses: the dynamic one if the pipeline takes its topology dynamically. */
+	VkPrimitiveTopology getVkPrimitiveTopology() const {
+		return _pipeline->getDynamicStateFlags().has(MVKRenderStateFlag::PrimitiveTopology)
+			? _dynamicVkPrimitiveTopology : _pipeline->getVkPrimitiveTopology();
 	}
 	MVKArrayRef<const MTLSamplePosition> getSamplePositions() const;
 	bool isBresenhamLines() const;
