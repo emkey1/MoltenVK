@@ -96,6 +96,8 @@ flags = defines + [
   '-Wno-deprecated-declarations',
   '-Wno-vla-cxx-extension',
   '-Wno-unknown-warning-option',
+  # MVKConfigMembers.def's INT64_MAX defaults land in double-typed members.
+  '-Wno-implicit-const-int-float-conversion',
   # As upstream's Xcode project (CLANG_WARN_UNGUARDED_AVAILABILITY = NO, iOS
   # 15.0): newer Metal is gated at run time by mvkOSVersionIsAtLeast, which
   # clang cannot see.
